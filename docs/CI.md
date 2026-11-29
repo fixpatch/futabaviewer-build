@@ -88,6 +88,7 @@
 - APK の署名証明書を Variables(`NEW_SIGNER_CERT_SHA256` / `ZIPSIGNER_CERT_SHA256`)と照合し、違えば止める。
 - master 系は Android・Windows・iOS の**3つ全部が成功したときだけ** Release を作る(欠けた Release を出さない)。
 - 鍵・素材のファイルは各ジョブの最後に消す(ホスト型ランナーは使い捨てだが念のため)。
+- Windows の Google Drive 同期には Secret `GOOGLE_OAUTH_WINDOWS_JSON_BASE64` が必要。Google Cloud の「デスクトップ アプリ」用 OAuth JSON を Base64 化して登録する。未設定・不正な入力では配布ビルドを止める。
 
 ## 時間とキャッシュ
 
