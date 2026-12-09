@@ -50,6 +50,7 @@ Obtainium と上のボタンの対象外。ZipSigner版などは版名のリン�
 - **APK / IPA / INSTALLER**: アプリ本体。これを入れれば使える。
 - **OBTAINIUM**: Obtainiumアプリに追加するリンク。更新時いち早く知れて、アップデートも簡単になる。
 - **LIVECONTAINER / SIDESTORE**: iOS で署名を切らさずに使い続けるためのもの(無料の Apple ID の署名は7日で切れる)。ソースを登録すると更新も届く。
+- **iOS のインストール手順**: 署名とインストールのやり方は Wiki の [iOS版のインストール](https://github.com/fixpatch/futabaviewer-build/wiki/iOS%E7%89%88%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB) を参照(PC で入れる方法・iPhone だけで入れる方法・毎日の自動リフレッシュ)。
 - Windows 版はアプリ自身が起動時に新しい版を確かめる(タイトルバーに「更新あり」と表示されクリックするとその場でアップデートが走る)。
 
 ---
