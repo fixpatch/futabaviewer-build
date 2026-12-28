@@ -4,7 +4,15 @@
 Release の説明文(Obtainium の「変更点」に出る)と、SideStore / AltStore / LiveContainer の
 source.json の localizedDescription(「What's New」に出る)に使う。
 
-更新履歴の書式(master / old-ui 共通):
+更新履歴の書式(master。FixPatch22-3 から):
+    <details><summary>FixPatch22-3 (26.12.28)</summary>
+    <p>
+      ■見出し<br />
+      ・項目<br />
+    </p>
+    </details>
+
+更新履歴の書式(old-ui と、FixPatch22-2 までの master):
     <p class="green">v3.0.2β Based 非公式 FixPatch20-1 (26.9.18)</p>
     <p class="str">
         ■見出し<br />
@@ -38,17 +46,20 @@ if path is None:
 with open(path, encoding="utf-8") as f:
     text = f.read()
 
-heading = re.compile(r'<p class="green">(.*?)</p>', re.S)
+heading = re.compile(r'<p class="green">(.*?)</p>|<summary>(.*?)</summary>', re.S)
 headings = list(heading.finditer(text))
 # タグは語として一致させる(FixPatch20 が FixPatch20-1 に当たらないように)。
 own = re.compile(r"(?<![0-9A-Za-z-])" + re.escape(tag) + r"(?![0-9A-Za-z-])")
-index = next((i for i, m in enumerate(headings) if own.search(m.group(1))), None)
+index = next((i for i, m in enumerate(headings) if own.search(m.group(1) or m.group(2) or "")), None)
 if index is None:
     print(f"::warning::更新履歴に {tag} の節がありません")
     sys.exit(0)
 
 start = headings[index].end()
-end = headings[index + 1].start() if index + 1 < len(headings) else text.find("</div>", start)
+if headings[index].group(2) is not None:
+    end = text.find("</details>", start)
+else:
+    end = headings[index + 1].start() if index + 1 < len(headings) else text.find("</div>", start)
 body = text[start:end if end >= 0 else len(text)]
 
 body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
